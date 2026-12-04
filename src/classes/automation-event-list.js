@@ -6,6 +6,7 @@ import { getEndTimeAndValueOfPreviousAutomationEvent } from "../functions/get-en
 import { getEventTime } from "../functions/get-event-time.js";
 import { getExponentialRampValueAtTime } from "../functions/get-exponential-ramp-value-at-time.js";
 import { getLinearRampValueAtTime } from "../functions/get-linear-ramp-value-at-time.js";
+import { getSumValue } from "../functions/get-sum-value.js";
 import { getTargetValueAtTime } from "../functions/get-target-value-at-time.js";
 import { getValueCurveValueAtTime } from "../functions/get-value-curve-value-at-time.js";
 import { getValueOfAutomationEventAtIndexAtTime } from "../functions/get-value-of-automation-event-at-index-at-time.js";
@@ -159,6 +160,10 @@ class AutomationEventList {
       return getLinearRampValueAtTime(time, startTime, value, nextAutomationEvent);
     }
     return this._defaultValue;
+  }
+  // The area covered by the fader between `from` and `to` (integral of getValue over that span).
+  sumValue(from, to) {
+    return getSumValue(this._automationEvents, from, to, this._defaultValue);
   }
 }
 export {

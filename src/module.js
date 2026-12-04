@@ -6,6 +6,7 @@ import { createLinearRampToValueAutomationEvent } from "./functions/create-linea
 import { createSetTargetAutomationEvent } from "./functions/create-set-target-automation-event.js";
 import { createSetValueAutomationEvent } from "./functions/create-set-value-automation-event.js";
 import { createSetValueCurveAutomationEvent } from "./functions/create-set-value-curve-automation-event.js";
+import { getSumValue } from "./functions/get-sum-value.js";
 export * from "./interfaces/index.js";
 export * from "./types/index.js";
 export {
@@ -16,5 +17,6 @@ export {
   createLinearRampToValueAutomationEvent,
   createSetTargetAutomationEvent,
   createSetValueAutomationEvent,
-  createSetValueCurveAutomationEvent
+  createSetValueCurveAutomationEvent,
+  getSumValue
 };
